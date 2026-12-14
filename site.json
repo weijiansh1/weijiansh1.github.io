@@ -126,7 +126,7 @@
       "date": {"en": "Fall 2026", "zh": "2026–2027 秋"},
       "tag": {"en": "Teaching · TA", "zh": "课程助教 · TA"},
       "title": {"en": "Teaching Assistant, Introduction to Computer Systems (ICS)", "zh": "《计算机系统基础（ICS）》课程助教（TA）"},
-      "description": {"en": "Served as a Teaching Assistant for Introduction to Computer Systems (ICS) at Fudan University in the Fall 2026–2027 semester, working on Bomb Lab.", "zh": "于 2026–2027 学年秋季学期担任复旦大学《计算机系统基础（ICS）》课程助教（TA），负责 Bomb Lab 相关工作。"},
+      "description": {"en": "Served as a TA for Introduction to Computer Systems (ICS) at Fudan University in the Fall 2026–2027 semester, working on Bomb Lab.", "zh": "于 2026–2027 学年秋季学期担任复旦大学《计算机系统基础（ICS）》课程助教（TA），负责 Bomb Lab 相关工作。"},
       "links": [
         {"label": {"en": "Course homepage", "zh": "课程主页"}, "url": "https://ics-26fall-fdu.github.io/"}
       ]
