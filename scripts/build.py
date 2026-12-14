@@ -311,8 +311,9 @@ def build_notes(profile, base_values, output):
             meta_parts.append(f'<span class="project-status">{esc(meta["date"])}</span>')
         meta_html = f'<div class="note-meta">{"".join(meta_parts)}</div>' if meta_parts else ""
 
+        name_en = profile["name"]["en"] if isinstance(profile["name"], dict) else profile["name"]
         note_values = base_values | {
-            "NOTE_PAGE_TITLE": esc(f'{page_title_raw} · {profile["name"]}'),
+            "NOTE_PAGE_TITLE": esc(f'{page_title_raw} · {name_en}'),
             "NOTE_DESCRIPTION": esc(meta.get("description") or meta.get("subtitle") or page_title_raw),
             "NOTE_LANG_TOGGLE": lang_toggle,
             "NOTE_META": meta_html,
@@ -345,8 +346,10 @@ def build():
 
     output = ROOT / "dist"
     output.mkdir(exist_ok=True)
+    name_en = profile["name"]["en"] if isinstance(profile["name"], dict) else profile["name"]
+    name_zh = profile["name"]["zh"] if isinstance(profile["name"], dict) else profile["name"]
     base_values = {
-        "NAME": esc(profile["name"]),
+        "NAME": localized(profile["name"]),
         "AFFILIATION": localized(profile["affiliation"]),
         "YEAR": str(date.today().year),
     }
@@ -414,15 +417,20 @@ def build():
         )
 
     structured_data = {
-        "@context": "https://schema.org", "@type": "Person", "name": profile["name"],
+        "@context": "https://schema.org", "@type": "Person", "name": name_en,
         "url": profile["url"],
         "affiliation": {"@type": "Organization", "name": profile["affiliation"]["en"]},
         "sameAs": [profile["github"]] + ([profile["scholar"]] if profile.get("scholar") else []),
     }
+    if name_zh != name_en:
+        structured_data["alternateName"] = name_zh
     values = {
-        "NAME": esc(profile["name"]),
+        "NAME": localized(profile["name"]),
+        "NAME_PLAIN": esc(f"{name_en} / {name_zh}" if name_zh != name_en else name_en),
         "SITE_URL": safe_url(profile["url"]),
-        "PAGE_TITLE": esc(f'{profile["name"]} | {profile["affiliation"]["en"]}'),
+        "PAGE_TITLE": esc(f'{name_en} | {profile["affiliation"]["en"]}'),
+        "PAGE_TITLE_EN": esc(f'{name_en} | {profile["affiliation"]["en"]}'),
+        "PAGE_TITLE_ZH": esc(f'{name_zh} | {profile["affiliation"]["zh"]}'),
         "DESCRIPTION_EN": esc(profile["description"]["en"]),
         "DESCRIPTION_ZH": esc(profile["description"]["zh"]),
         "AFFILIATION": localized(profile["affiliation"]),
