@@ -40,10 +40,10 @@ fi
 profile_files=(
   index.html resume.html site.json README.md .nojekyll .gitignore
   assets/favicon.svg assets/main.js assets/preferences.js assets/style.css
-  assets/avatar.jpg assets/nar-overview.svg assets/rua-overview.svg assets/cuadc-overview.svg assets/resume.css assets/redirect.js
+  assets/avatar.jpg assets/nar-overview.svg assets/rua-overview.svg assets/wanderlace-overview.svg assets/cuadc-overview.svg assets/resume.css assets/redirect.js
   assets/cuadc-2026.jpg assets/cuadc-2026-certificate.pdf
   assets/4c-2026-award-thumbnail.jpg assets/4c-2026-award.jpg assets/4c-2026-certificate.jpg
-  templates/index.html templates/resume.html scripts/build.py scripts/push-to-github.sh
+  templates/index.html templates/note.html templates/resume.html scripts/build.py scripts/push-to-github.sh
   .github/workflows/pages.yml
 )
 

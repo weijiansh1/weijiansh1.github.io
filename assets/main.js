@@ -16,16 +16,22 @@
   function updateControls() {
     const chinese = language === 'zh';
     const dark = root.dataset.theme === 'dark';
-    languageButton.setAttribute('aria-label', chinese ? 'Switch to English' : '切换到中文');
-    themeButton.setAttribute('aria-label', chinese
-      ? (dark ? '切换到浅色主题' : '切换到深色主题')
-      : (dark ? 'Switch to light theme' : 'Switch to dark theme'));
-    themeButton.setAttribute('aria-pressed', String(dark));
-    const expanded = menuButton.getAttribute('aria-expanded') === 'true';
-    menuButton.setAttribute('aria-label', chinese
-      ? (expanded ? '关闭导航' : '打开导航')
-      : (expanded ? 'Close navigation' : 'Open navigation'));
-    themeColor.content = dark ? '#1c1e21' : '#ffffff';
+    if (languageButton) {
+      languageButton.setAttribute('aria-label', chinese ? 'Switch to English' : '切换到中文');
+    }
+    if (themeButton) {
+      themeButton.setAttribute('aria-label', chinese
+        ? (dark ? '切换到浅色主题' : '切换到深色主题')
+        : (dark ? 'Switch to light theme' : 'Switch to dark theme'));
+      themeButton.setAttribute('aria-pressed', String(dark));
+    }
+    if (menuButton) {
+      const expanded = menuButton.getAttribute('aria-expanded') === 'true';
+      menuButton.setAttribute('aria-label', chinese
+        ? (expanded ? '关闭导航' : '打开导航')
+        : (expanded ? 'Close navigation' : 'Open navigation'));
+    }
+    if (themeColor) themeColor.content = dark ? '#1c1e21' : '#ffffff';
   }
 
   function setLanguage(nextLanguage) {
@@ -42,6 +48,7 @@
   }
 
   function closeMenu(returnFocus = false) {
+    if (!mobileNav || !menuButton) return;
     mobileNav.hidden = true;
     menuButton.setAttribute('aria-expanded', 'false');
     updateControls();
@@ -51,16 +58,20 @@
   try { language = localStorage.getItem('weijian-language') || 'en'; } catch { /* English is the default. */ }
   setLanguage(language);
 
-  languageButton.addEventListener('click', () => {
-    setLanguage(language === 'en' ? 'zh' : 'en');
-    savePreference('weijian-language', language);
-  });
+  if (languageButton) {
+    languageButton.addEventListener('click', () => {
+      setLanguage(language === 'en' ? 'zh' : 'en');
+      savePreference('weijian-language', language);
+    });
+  }
 
-  themeButton.addEventListener('click', () => {
-    root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
-    savePreference('weijian-theme', root.dataset.theme);
-    updateControls();
-  });
+  if (themeButton) {
+    themeButton.addEventListener('click', () => {
+      root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+      savePreference('weijian-theme', root.dataset.theme);
+      updateControls();
+    });
+  }
 
   const printButton = document.querySelector('[data-print]');
   if (printButton) {
@@ -82,55 +93,59 @@
     updateControls();
   });
 
-  menuButton.addEventListener('click', () => {
-    const expanded = menuButton.getAttribute('aria-expanded') === 'true';
-    mobileNav.hidden = expanded;
-    menuButton.setAttribute('aria-expanded', String(!expanded));
-    updateControls();
-  });
+  if (menuButton && mobileNav) {
+    menuButton.addEventListener('click', () => {
+      const expanded = menuButton.getAttribute('aria-expanded') === 'true';
+      mobileNav.hidden = expanded;
+      menuButton.setAttribute('aria-expanded', String(!expanded));
+      updateControls();
+    });
 
-  mobileNav.addEventListener('click', event => {
-    if (event.target.closest('a')) closeMenu();
-  });
-  document.addEventListener('keydown', event => {
-    if (event.key === 'Escape' && !mobileNav.hidden) closeMenu(true);
-  });
-  document.addEventListener('click', event => {
-    if (!mobileNav.hidden && !event.target.closest('.site-header')) closeMenu();
-  });
-  window.matchMedia('(min-width: 761px)').addEventListener('change', event => {
-    if (event.matches) closeMenu();
-  });
+    mobileNav.addEventListener('click', event => {
+      if (event.target.closest('a')) closeMenu();
+    });
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && !mobileNav.hidden) closeMenu(true);
+    });
+    document.addEventListener('click', event => {
+      if (!mobileNav.hidden && !event.target.closest('.site-header')) closeMenu();
+    });
+    window.matchMedia('(min-width: 761px)').addEventListener('change', event => {
+      if (event.matches) closeMenu();
+    });
+  }
 
   // Track the section nearest the header, including short sections at page end.
   const sections = [...document.querySelectorAll('main > section[id]')];
   const links = [...document.querySelectorAll('.desktop-nav .nav-link')];
-  let scrollScheduled = false;
-  function updateActiveSection() {
-    const nearBottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 4;
-    let active = sections[0];
-    for (const section of sections) {
-      if (section.getBoundingClientRect().top <= 170) active = section;
+  if (sections.length && links.length) {
+    let scrollScheduled = false;
+    function updateActiveSection() {
+      const nearBottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 4;
+      let active = sections[0];
+      for (const section of sections) {
+        if (section.getBoundingClientRect().top <= 170) active = section;
+      }
+      if (nearBottom) {
+        // A short page may reach its end before the requested section reaches the header.
+        const target = sections.find(section => '#' + section.id === window.location.hash);
+        if (target && target.getBoundingClientRect().top >= 0) active = target;
+        else if (window.scrollY > 0) active = sections[sections.length - 1];
+      }
+      for (const link of links) {
+        if (link.hash === '#' + active.id) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
+      }
+      scrollScheduled = false;
     }
-    if (nearBottom) {
-      // A short page may reach its end before the requested section reaches the header.
-      const target = sections.find(section => '#' + section.id === window.location.hash);
-      if (target && target.getBoundingClientRect().top >= 0) active = target;
-      else if (window.scrollY > 0) active = sections[sections.length - 1];
-    }
-    for (const link of links) {
-      if (link.hash === '#' + active.id) link.setAttribute('aria-current', 'location');
-      else link.removeAttribute('aria-current');
-    }
-    scrollScheduled = false;
+    window.addEventListener('scroll', () => {
+      if (!scrollScheduled) {
+        requestAnimationFrame(updateActiveSection);
+        scrollScheduled = true;
+      }
+    }, { passive: true });
+    window.addEventListener('hashchange', updateActiveSection);
+    window.addEventListener('resize', updateActiveSection);
+    updateActiveSection();
   }
-  window.addEventListener('scroll', () => {
-    if (!scrollScheduled) {
-      requestAnimationFrame(updateActiveSection);
-      scrollScheduled = true;
-    }
-  }, { passive: true });
-  window.addEventListener('hashchange', updateActiveSection);
-  window.addEventListener('resize', updateActiveSection);
-  updateActiveSection();
 })();

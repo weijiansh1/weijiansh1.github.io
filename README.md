@@ -1,6 +1,6 @@
 # Weijian Shi · Fudan University
 
-个人主页采用简历式布局：左侧为头像、姓名、单位与联系入口，右侧为简介、研究方向、「科研探索」、「竞赛与工程实践」与可选论文。开头使用「个人简介 / Personal profile」，容纳兴趣、项目与个人经历。白底、深灰文字和少量绿色，支持中英文、深色模式、手机布局与打印为 PDF。
+个人主页采用简历式布局：左侧为头像、姓名、单位与联系入口，右侧为简介、研究方向、「科研探索」、「竞赛与工程实践」、「校园经历与杂谈」与可选论文。开头使用「个人简介 / Personal profile」，容纳兴趣、项目与个人经历。白底、深灰文字和少量绿色，支持中英文、深色模式、手机布局与打印为 PDF。
 
 仓库：[weijiansh1/weijiansh1.github.io](https://github.com/weijiansh1/weijiansh1.github.io)。站点使用 GitHub Actions 构建并发布到 GitHub Pages。
 
@@ -36,7 +36,8 @@ python3 -m http.server 8000 --bind 127.0.0.1 --directory dist
 | `intro`、`bio` | 首页简介，分别编辑 `en` 和 `zh` |
 | `research` | 研究方向、图标与说明；`keywords` 保留在数据中，简历式布局不显示 |
 | `projects` | 科研探索项目（如 NAR、RUA），含简介、可选缩略图、研究问题和链接 |
-| `competitions` | 竞赛与工程实践项目（如 CUADC、4C），结构与 `projects` 相同，空数组时自动隐藏整个栏目及导航 |
+| `competitions` | 竞赛与工程实践项目（如 CUADC、4C、缘旅 WanderLace），结构与 `projects` 相同，空数组时自动隐藏整个栏目及导航 |
+| `campus` | 校园经历与杂谈（如助教经历、随笔），空数组时自动隐藏整个栏目及导航 |
 | `publications` | 论文列表，空数组时自动隐藏整个栏目及导航 |
 | `email` | 填写真实邮箱后显示邮件链接 |
 | `scholar` | Google Scholar 的完整 HTTPS 地址 |
@@ -91,7 +92,8 @@ bash scripts/push-to-github.sh
 ## 文件说明
 
 - `site.json`：个人内容的唯一数据源。
-- `templates/index.html`：页面结构，保留构建占位符。
+- `templates/index.html`、`templates/note.html`：主页与独立笔记/博客文章页模板，保留构建占位符。
+- `notes/`：可选 Markdown 文稿目录；`scripts/build.py` 会将其中 `.md` 编译为独立 HTML 文章页（供 `NAR`、`RUA` 或杂谈从首页点入阅读）。
 - `assets/resume.css`：正式主页的桌面、手机、深色与打印样式。
 - `templates/resume.html`、`assets/redirect.js`：原预览地址及旧项目站点地址的跳转页面。
 - `assets/style.css`：早期展示式版本的样式，正式主页不加载。

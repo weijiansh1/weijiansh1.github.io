@@ -3,6 +3,7 @@
 :root {
   color-scheme: light;
   --page: #fff;
+  --heading: #111816;
   --ink: #252c2a;
   --body: #525b57;
   --muted: #68736d;
@@ -16,6 +17,7 @@
 :root[data-theme="dark"] {
   color-scheme: dark;
   --page: #1c1e21;
+  --heading: #f5f7f6;
   --ink: #eceeed;
   --body: #bac2bd;
   --muted: #a1ada5;
@@ -85,11 +87,12 @@ h1 { margin: 0; font: 32px/1.2 var(--serif); letter-spacing: -.045em; }
 
 /* Section rules and aligned entries follow the rhythm of an academic CV. */
 .resume-content { min-width: 0; }
-.section + .section { margin-top: 35px; }
+.section + .section { margin-top: 52px; }
 .document-label { margin: 0 0 15px; color: var(--accent); font-size: 10px; letter-spacing: .17em; text-transform: uppercase; }
-.section-heading { display: flex; align-items: center; gap: 17px; margin-bottom: 17px; }
-h2 { margin: 0; font: 24px/1.3 var(--serif); letter-spacing: -.025em; }
-.heading-rule { flex: 1; height: 1px; min-width: 16px; background: var(--line); }
+.section-heading { display: flex; align-items: center; gap: 12px; margin-bottom: 22px; padding-bottom: 10px; border-bottom: 1.5px solid var(--line); }
+.section-heading::before { content: ''; width: 4px; height: 19px; border-radius: 2px; background: var(--accent); flex-shrink: 0; }
+h2 { margin: 0; color: var(--heading); font: 700 22px/1.3 var(--serif); letter-spacing: -.02em; }
+.heading-rule { flex: 1; height: 0; min-width: 12px; background: none; }
 .section-link { font-size: 10px; flex-shrink: 0; }
 .profile-intro { margin: 0 0 11px; max-width: 690px; font-size: 17px; line-height: 1.75; letter-spacing: -.015em; text-wrap: pretty; }
 .profile-bio { margin: 0; color: var(--body); }
@@ -134,6 +137,46 @@ h2 { margin: 0; font: 24px/1.3 var(--serif); letter-spacing: -.025em; }
 .publication h3 { margin: 0 0 5px; font-size: 15px; font-weight: 600; line-height: 1.6; }
 .publication p { margin: 2px 0; color: var(--body); font-size: 12px; }
 .publication .venue { color: var(--accent); }
+.campus-list { display: grid; }
+.campus-item { display: grid; grid-template-columns: 108px minmax(0, 1fr); gap: 8px 18px; padding-block: 18px; border-bottom: 1px solid var(--line); }
+.campus-item:first-child { padding-top: 0; }
+.campus-item:last-child { border-bottom: 0; padding-bottom: 0; }
+.campus-date { color: var(--muted); font-size: 11px; line-height: 1.9; font-variant-numeric: tabular-nums; }
+.campus-tag { display: inline-flex; align-items: center; gap: 6px; margin-bottom: 4px; color: var(--accent); font-size: 10px; font-weight: 600; letter-spacing: .06em; }
+.campus-tag::before { content: ''; width: 4px; height: 4px; border-radius: 50%; background: var(--accent); }
+.campus-item h3 { margin: 0 0 6px; font-size: 15px; font-weight: 600; line-height: 1.55; letter-spacing: -.015em; }
+.campus-item p { margin: 0; color: var(--body); font-size: 13px; line-height: 1.85; }
+[lang="zh-CN"] .campus-item p { line-height: 1.95; }
+
+/* Standalone note / essay pages share the same typographic rhythm. */
+.note-header-actions { margin-left: auto; gap: 10px; }
+.note-back-link { white-space: nowrap; }
+.note-shell { width: min(700px, calc(100% - 40px)); margin-inline: auto; padding-top: 48px; }
+.note-article { min-width: 0; }
+.note-header { padding-bottom: 24px; margin-bottom: 28px; border-bottom: 1px solid var(--line); }
+.note-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 10px; }
+.note-header h1 { font-size: 30px; line-height: 1.3; letter-spacing: -.03em; }
+.note-subtitle { margin: 12px 0 0; color: var(--body); font-size: 15px; line-height: 1.8; }
+.note-footer-links { display: flex; align-items: center; gap: 18px; }
+.note-body { color: var(--ink); font-size: 15px; line-height: 1.85; }
+[lang="zh-CN"] .note-body { line-height: 1.95; }
+.note-body > :first-child { margin-top: 0; }
+.note-body h2 { margin: 34px 0 12px; font-size: 21px; }
+.note-body h3 { margin: 24px 0 9px; font-size: 16px; font-weight: 600; }
+.note-body h4 { margin: 18px 0 6px; font-size: 14px; font-weight: 600; color: var(--accent); }
+.note-body p { margin: 0 0 16px; color: var(--body); }
+.note-body ul, .note-body ol { margin: 0 0 18px; padding-left: 22px; color: var(--body); }
+.note-body li + li { margin-top: 6px; }
+.note-body a { color: var(--accent); text-decoration: underline; text-underline-offset: 4px; }
+.note-body blockquote { margin: 20px 0; padding: 2px 0 2px 16px; border-left: 2px solid var(--accent); color: var(--muted); }
+.note-body blockquote p:last-child { margin-bottom: 0; }
+.note-body code { padding: 2px 6px; border-radius: 4px; background: var(--soft); border: 1px solid var(--line); font: 13px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.note-body pre { margin: 18px 0 22px; padding: 14px 16px; border-radius: 6px; background: var(--soft); border: 1px solid var(--line); overflow-x: auto; }
+.note-body pre code { padding: 0; border: 0; background: none; font-size: 12.5px; line-height: 1.65; }
+.note-body figure { margin: 22px 0; }
+.note-body img { display: block; max-width: 100%; height: auto; border-radius: 6px; border: 1px solid var(--line); }
+.note-body figcaption { margin-top: 8px; color: var(--muted); font-size: 12px; text-align: center; }
+.note-body hr { border: 0; border-top: 1px solid var(--line); margin: 28px 0; }
 .contact-copy { margin: 0; color: var(--body); font-size: 13px; }
 .contact-links { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 8px; }
 .site-footer { display: flex; align-items: center; justify-content: space-between; gap: 15px; margin-top: 39px; padding-block: 20px 25px; border-top: 1px solid var(--line); color: var(--muted); font-size: 10px; }
@@ -142,7 +185,7 @@ h2 { margin: 0; font: 24px/1.3 var(--serif); letter-spacing: -.025em; }
 .back-top { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
 .back-top:hover { color: var(--accent); }
 [lang="zh-CN"] .profile-bio, [lang="zh-CN"] .research-item p, [lang="zh-CN"] .project p { line-height: 1.95; }
-[lang="zh-CN"] h2 { letter-spacing: .04em; font-size: 22px; }
+[lang="zh-CN"] h2 { font-family: var(--sans); font-weight: 700; font-size: 20px; letter-spacing: .02em; }
 
 @media (max-width: 980px) {
   .container { width: calc(100% - 64px); }
@@ -179,9 +222,11 @@ h2 { margin: 0; font: 24px/1.3 var(--serif); letter-spacing: -.025em; }
   .profile-links { flex-direction: row; flex-wrap: wrap; gap: 7px 14px; margin-top: 10px; }
   .print-button { margin-top: 5px; min-height: 32px; }
   .document-label { font-size: 9px; margin-bottom: 10px; }
-  .section-heading { gap: 13px; margin-bottom: 14px; }
-  h2 { font-size: 23px; }
-  .section + .section { margin-top: 31px; }
+  .section-heading { gap: 10px; margin-bottom: 18px; padding-bottom: 8px; }
+  .section-heading::before { height: 17px; }
+  h2 { font-size: 20px; }
+  [lang="zh-CN"] h2 { font-size: 18px; }
+  .section + .section { margin-top: 42px; }
   .profile-intro { font-size: 16px; line-height: 1.85; }
   .profile-bio { font-size: 14px; }
   .research-list { gap: 19px; }
@@ -193,6 +238,10 @@ h2 { margin: 0; font: 24px/1.3 var(--serif); letter-spacing: -.025em; }
   .project-details { margin-top: 13px; padding-left: 12px; }
   .project-details summary { min-height: 40px; }
   .project-details li { font-size: 13px; }
+  .campus-item { grid-template-columns: minmax(0, 1fr); gap: 3px; padding-block: 16px; }
+  .note-shell { padding-top: 30px; }
+  .note-header h1 { font-size: 25px; }
+  .note-body { font-size: 14px; }
   .site-footer { font-size: 9px; align-items: flex-start; }
 }
 @media (max-width: 430px) {
@@ -217,7 +266,7 @@ h2 { margin: 0; font: 24px/1.3 var(--serif); letter-spacing: -.025em; }
 }
 @page { size: A4; margin: 16mm; }
 @media print {
-  :root, :root[data-theme="dark"] { color-scheme: light; --page: #fff; --ink: #252c2a; --body: #525b57; --muted: #68736d; --accent: #28714d; --line: #e4e9e5; --soft: #f6f8f7; }
+  :root, :root[data-theme="dark"] { color-scheme: light; --page: #fff; --heading: #111816; --ink: #252c2a; --body: #525b57; --muted: #68736d; --accent: #28714d; --line: #e4e9e5; --soft: #f6f8f7; }
   body { font-size: 10px; line-height: 1.6; }
   .site-header, .print-button, .back-top, .section-link, .skip-link { display: none !important; }
   .container { width: 100%; }
@@ -228,9 +277,10 @@ h2 { margin: 0; font: 24px/1.3 var(--serif); letter-spacing: -.025em; }
   .affiliation, .text-link { font-size: 9px; }
   .profile-links { flex-direction: column; gap: 5px; margin-top: 13px; }
   .document-label { font-size: 8px; margin-bottom: 10px; }
-  h2, [lang="zh-CN"] h2 { font-size: 18px; }
-  .section-heading { margin-bottom: 9px; }
-  .section + .section { margin-top: 16px; }
+  h2, [lang="zh-CN"] h2 { font-size: 15px; }
+  .section-heading { gap: 8px; margin-bottom: 10px; padding-bottom: 5px; border-bottom-width: 1px; }
+  .section-heading::before { width: 3px; height: 13px; }
+  .section + .section { margin-top: 22px; }
   .profile-intro { font-size: 12px; line-height: 1.6; margin-bottom: 9px; }
   .profile-bio, .research-item p, .project p, .contact-copy { font-size: 10px; line-height: 1.6; }
   [lang="zh-CN"] .profile-bio, [lang="zh-CN"] .research-item p, [lang="zh-CN"] .project p { line-height: 1.6; }
@@ -253,7 +303,13 @@ h2 { margin: 0; font: 24px/1.3 var(--serif); letter-spacing: -.025em; }
   .project-details ol { gap: 4px; }
   .project-details li { gap: 5px; font-size: 9px; }
   .question-number { font-size: 8px; flex-basis: 15px; padding-top: 1px; }
-  .project, .publication, .research-item, .contact-section { break-inside: avoid; }
+  .project, .publication, .campus-item, .research-item, .contact-section { break-inside: avoid; }
+  .campus-item { grid-template-columns: 78px minmax(0, 1fr); gap: 12px; padding-block: 10px; }
+  .campus-date, .campus-item p { font-size: 10px; line-height: 1.6; }
+  .campus-tag { font-size: 8px; }
+  .campus-item h3 { font-size: 11px; }
+  .note-shell { width: 100%; padding-top: 0; }
+  .note-body, .note-body p { font-size: 11px; line-height: 1.65; }
   .publication h3 { font-size: 11px; }
   .publication p, .publication-year { font-size: 9px; }
   .site-footer { margin-top: 12px; padding-block: 10px 0; font-size: 8px; }

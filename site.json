@@ -106,6 +106,30 @@
         {"label": {"en": "Award plaque", "zh": "奖牌照片"}, "url": "assets/4c-2026-award.jpg"},
         {"label": {"en": "Competition", "zh": "赛事介绍"}, "url": "https://jsjds.blcu.edu.cn/index.htm"}
       ]
+    },
+    {
+      "name": "AI Hackathon",
+      "image": "assets/wanderlace-overview.svg",
+      "image_alt": {"en": "Conceptual travel memory diagram for WanderLace", "zh": "缘旅（WanderLace）旅行记忆路径的概念示意图"},
+      "status": {"en": "2026 · AI Hackathon Tour", "zh": "2026 · 环球黑客松"},
+      "title": {"en": "WanderLace — Travel Memory OS", "zh": "缘旅（WanderLace）"},
+      "award": {"en": "Fudan Regional 6th Place & Best Popularity Award · National Finalist (Nanjing, team) · March 2026", "zh": "复旦赛区第六名 & 最佳人气奖 · 晋级南京全国总决赛（团队）· 2026 年 3 月"},
+      "description": {"en": "An entry in the 2026 AI Hackathon Tour (co-hosted by Datawhale and ModelScope, Digital Life & Emotional Experience track). Designed as a travel Memory OS that captures location anchors, synthesizes travel journals via Agentic RAG, and connects travelers across time through location-based time capsules.", "zh": "2026 环球黑客松 AI Hackathon Tour 高校联赛（Datawhale 与魔搭社区联合发起，数字生活与情感体验赛道）参赛作品。定位为旅行记忆操作系统（Memory OS），通过行程锚点感知、Agentic RAG 旅记归纳与时空胶囊，串联旅途轨迹与情感记忆。"},
+      "links": [
+        {"label": {"en": "Code", "zh": "代码"}, "url": "https://github.com/weijiansh1/wanderlace"},
+        {"label": {"en": "Design doc", "zh": "设计文档"}, "url": "https://github.com/weijiansh1/wanderlace/blob/main/YuanLv_final.md"}
+      ]
+    }
+  ],
+  "campus": [
+    {
+      "date": {"en": "Fall 2026", "zh": "2026–2027 秋"},
+      "tag": {"en": "Teaching · TA", "zh": "课程助教 · TA"},
+      "title": {"en": "Teaching Assistant, Introduction to Computer Systems (ICS)", "zh": "《计算机系统基础（ICS）》课程助教（TA）"},
+      "description": {"en": "Served as a Teaching Assistant for Introduction to Computer Systems (ICS) at Fudan University in the Fall 2026–2027 semester, working on Bomb Lab.", "zh": "于 2026–2027 学年秋季学期担任复旦大学《计算机系统基础（ICS）》课程助教（TA），负责 Bomb Lab 相关工作。"},
+      "links": [
+        {"label": {"en": "Course homepage", "zh": "课程主页"}, "url": "https://ics-26fall-fdu.github.io/"}
+      ]
     }
   ],
   "publications": [],

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 352 264" role="img" aria-labelledby="title desc">
+  <title id="title">WanderLace project illustration</title>
+  <desc id="desc">A conceptual travel route diagram with location anchor nodes and a memory capsule connecting moments along a journey.</desc>
+  <style>
+    svg { --bg: #f6f8f7; --wire: #dce5df; --path: #35835b; --input: #fff; --border: #8da496; --mark: #648070; --halo: #e9f1eb; --policy: #28714d; --expert: #e7f1e9; --expert-border: #7aa18b; --dot: #62816e; --label: #526b5c; }
+    @media (prefers-color-scheme: dark) {
+      svg { --bg: #262a2c; --wire: #3c4b43; --path: #86bd9a; --input: #2e3a32; --border: #728e7d; --mark: #b8d1c0; --halo: #2b3a31; --policy: #447d5c; --expert: #314639; --expert-border: #7a9c87; --dot: #aac1b3; --label: #aac1b3; }
+    }
+  </style>
+  <rect width="352" height="264" fill="var(--bg)"/>
+  <g fill="none" stroke="var(--wire)" stroke-width="1.5">
+    <circle cx="176" cy="120" r="82" stroke-dasharray="3 6"/>
+    <path d="M56 160C96 158 106 86 154 88S214 156 296 100"/>
+  </g>
+  <path d="M56 160C96 158 106 86 154 88S214 156 296 100" fill="none" stroke="var(--path)" stroke-width="2.5" stroke-linecap="round"/>
+  <circle cx="56" cy="160" r="7" fill="var(--input)" stroke="var(--border)" stroke-width="1.8"/>
+  <circle cx="56" cy="160" r="2.5" fill="var(--policy)"/>
+  <circle cx="136" cy="91" r="14" fill="var(--halo)"/>
+  <circle cx="136" cy="91" r="7" fill="var(--policy)"/>
+  <circle cx="136" cy="91" r="2.5" fill="#ffffff"/>
+  <circle cx="222" cy="137" r="22" fill="var(--halo)"/>
+  <rect x="206" y="121" width="32" height="32" rx="9" fill="var(--expert)" stroke="var(--expert-border)" stroke-width="1.6"/>
+  <path d="M214 133h16M214 138h12M214 143h14" fill="none" stroke="var(--policy)" stroke-width="1.5" stroke-linecap="round"/>
+  <circle cx="296" cy="100" r="11" fill="var(--policy)"/>
+  <path d="M296 94c-2.6 0-4.5 1.9-4.5 4.3 0 3.2 4.5 7.2 4.5 7.2s4.5-4 4.5-7.2c0-2.4-1.9-4.3-4.5-4.3z" fill="none" stroke="#ffffff" stroke-width="1.4" stroke-linejoin="round"/>
+  <circle cx="296" cy="98.3" r="1.4" fill="#ffffff"/>
+  <text x="176" y="239" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" letter-spacing="2.2" fill="var(--label)">ANCHOR · MEMORY · CONNECT</text>
+</svg>
