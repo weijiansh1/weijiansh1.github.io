@@ -61,8 +61,8 @@ def build():
     profile = json.loads((ROOT / "site.json").read_text(encoding="utf-8"))
     research = []
     for item in profile["research"]:
-        if item["icon"] not in {"embodied", "experts", "learning"}:
-            raise ValueError("Choose one of the three research icons: embodied, experts, learning")
+        if item["icon"] not in {"embodied", "agent", "experts", "learning"}:
+            raise ValueError("Choose one of the research icons: embodied, agent, experts, learning")
         research.append(
             f'<article class="research-item research-{esc(item["icon"])}">'
             f'<div class="research-icon">{icon(item["icon"])}</div>'

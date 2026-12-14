@@ -17,8 +17,8 @@
     "zh": "我关注智能系统如何学习，并在真实的物理世界中行动。"
   },
   "bio": {
-    "en": "My interests span embodied intelligence, robot learning, and mixture-of-experts models. I explore how internal model dynamics relate to robot behavior, with a focus on reliability and learning efficiency.",
-    "zh": "我的研究兴趣包括具身智能、机器人学习与混合专家模型。我关注模型内部动态与机器人行为之间的联系，并探索如何提升执行可靠性与学习效率。"
+    "en": "My interests span embodied intelligence, AI agents, robot learning, and mixture-of-experts models. I explore how internal model dynamics relate to robot behavior, with a focus on reliability and learning efficiency.",
+    "zh": "我的研究兴趣包括具身智能、智能体（Agent）、机器人学习与混合专家模型。我关注模型内部动态与机器人行为之间的联系，并探索如何提升执行可靠性与学习效率。"
   },
   "research": [
     {
@@ -26,6 +26,12 @@
       "title": {"en": "Embodied intelligence", "zh": "具身智能"},
       "keywords": {"en": "Perception · Decision · Action", "zh": "感知 · 决策 · 行动"},
       "description": {"en": "Learning policies for perception, decision-making, and action in the physical world.", "zh": "探索物理世界中的感知、决策与行动，以及支撑这些能力的学习策略。"}
+    },
+    {
+      "icon": "agent",
+      "title": {"en": "AI agents", "zh": "智能体（Agent）"},
+      "keywords": {"en": "Planning · Tool use · Autonomy", "zh": "规划 · 工具调用 · 自主执行"},
+      "description": {"en": "Autonomous agents capable of planning, tool use, and reliable long-horizon interaction with complex environments.", "zh": "探索具备规划、工具调用与自主决策能力的智能体，以及在复杂环境中的可靠长程交互。"}
     },
     {
       "icon": "experts",
@@ -93,7 +99,7 @@
   ],
   "publications": [],
   "contact": {
-    "en": "Interested in robot learning, embodied intelligence, or the inner workings of models? Let’s connect.",
-    "zh": "如果你也关注机器人学习、具身智能，或模型内部的工作机制，欢迎交流。"
+    "en": "Interested in embodied intelligence, AI agents, robot learning, or the inner workings of models? Let’s connect.",
+    "zh": "如果你也关注具身智能、智能体（Agent）、机器人学习，或模型内部的工作机制，欢迎交流。"
   }
 }
