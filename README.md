@@ -1,6 +1,6 @@
 # Weijian Shi · Fudan University
 
-个人主页采用简历式布局：左侧为头像、姓名、单位与联系入口，右侧为简介、研究方向、「我在做的事」与可选论文。开头使用「个人简介 / Personal profile」，容纳兴趣、项目与个人经历。白底、深灰文字和少量绿色，支持中英文、深色模式、手机布局与打印为 PDF。
+个人主页采用简历式布局：左侧为头像、姓名、单位与联系入口，右侧为简介、研究方向、「科研探索」、「竞赛与工程实践」与可选论文。开头使用「个人简介 / Personal profile」，容纳兴趣、项目与个人经历。白底、深灰文字和少量绿色，支持中英文、深色模式、手机布局与打印为 PDF。
 
 仓库：[weijiansh1/weijiansh1.github.io](https://github.com/weijiansh1/weijiansh1.github.io)。站点使用 GitHub Actions 构建并发布到 GitHub Pages。
 
@@ -8,7 +8,7 @@
 
 ## 个人内容
 
-姓名、复旦大学单位信息与邮箱 `24307130175@m.fudan.edu.cn` 已由本人提供。头像使用 [weijiansh1 的公开 GitHub 头像](https://github.com/weijiansh1)，本地文件为 `assets/avatar.jpg`。研究方向及 NAR 项目简介介绍正在探索的问题；未填写学位、职位、学校院系、发表记录或性能结果。未提供的论文、简历和学术主页不会出现在页面上。
+姓名、复旦大学单位信息与邮箱 `24307130175@m.fudan.edu.cn` 已由本人提供。头像使用 [weijiansh1 的公开 GitHub 头像](https://github.com/weijiansh1)，本地文件为 `assets/avatar.jpg`。研究方向及 NAR、RUA 简介介绍正在探索的问题；未填写学位、职位、学校院系、发表记录或性能结果。未提供的论文、简历和学术主页不会出现在页面上。
 
 CUADC 条目依据本人公开仓库 [Fixd-wing-RSI](https://github.com/weijiansh1/Fixd-wing-RSI) 的介绍，展示 2026 年复旦“固定翼无人机侦察与打击”项目中的视觉感知、飞控通信与仿真软件工作，并链接到 [赛事官网](https://cuadc.cn/)。比赛实拍照片和获奖证书由本人提供，展示“全国三等奖（团队）· 2026 年 10 月”；证书载明该赛项、复旦大学、团队成员、三等奖及 2026 年 10 月四川自贡。照片为 `assets/cuadc-2026.jpg`，可点击查看大图；证书原件为 `assets/cuadc-2026-certificate.pdf`。
 
@@ -35,7 +35,8 @@ python3 -m http.server 8000 --bind 127.0.0.1 --directory dist
 | `url` | 正式站点的完整 HTTPS 地址，用于标准网址与分享信息 |
 | `intro`、`bio` | 首页简介，分别编辑 `en` 和 `zh` |
 | `research` | 研究方向、图标与说明；`keywords` 保留在数据中，简历式布局不显示 |
-| `projects` | 项目简介、可选缩略图、获奖信息 `award`、研究问题和链接 |
+| `projects` | 科研探索项目（如 NAR、RUA），含简介、可选缩略图、研究问题和链接 |
+| `competitions` | 竞赛与工程实践项目（如 CUADC、4C），结构与 `projects` 相同，空数组时自动隐藏整个栏目及导航 |
 | `publications` | 论文列表，空数组时自动隐藏整个栏目及导航 |
 | `email` | 填写真实邮箱后显示邮件链接 |
 | `scholar` | Google Scholar 的完整 HTTPS 地址 |

@@ -63,6 +63,17 @@
       "links": []
     },
     {
+      "name": "RUA",
+      "image": "assets/rua-overview.svg",
+      "image_alt": {"en": "Conceptual illustration of a robot-use agent loop", "zh": "Robot-Use Agent 交互闭环的概念示意图"},
+      "status": {"en": "Ongoing exploration", "zh": "进行中的探索"},
+      "title": {"en": "Robot-Use Agent", "zh": "Robot-Use Agent"},
+      "description": {"en": "An ongoing exploration into robot-use agents, bridging autonomous agent planning with robot operation. More details coming soon.", "zh": "围绕 Robot-Use Agent 的持续探索，关注智能体自主规划与机器人操作能力的结合，具体细节后续补充。"},
+      "links": []
+    }
+  ],
+  "competitions": [
+    {
       "name": "CUADC",
       "image": "assets/cuadc-2026.jpg",
       "image_width": 1920,
