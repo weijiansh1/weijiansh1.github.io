@@ -4,7 +4,7 @@
   "affiliation": {"en": "Fudan University", "zh": "复旦大学"},
   "affiliation_url": "https://www.fudan.edu.cn/",
   "github": "https://github.com/weijiansh1",
-  "email": "24307130175@m.fudan.edu.cn",
+  "email": ["24307130175@m.fudan.edu.cn", "lucsky.ver@gmail.com"],
   "scholar": "",
   "cv": "",
   "portrait": "assets/avatar.jpg",

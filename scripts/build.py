@@ -407,14 +407,20 @@ def build():
         '<a class="nav-link" href="#publications" data-en="Publications" data-zh="论文">Publications</a>'
     ) if publications else ""
 
-    email_link = ""
-    if profile.get("email"):
-        email = profile["email"].strip()
+    raw_emails = profile.get("email") or []
+    if isinstance(raw_emails, str):
+        raw_emails = [raw_emails] if raw_emails.strip() else []
+    email_links = []
+    for raw_email in raw_emails:
+        email = raw_email.strip()
+        if not email:
+            continue
         if "@" not in email or any(c.isspace() for c in email):
             raise ValueError("Please use a complete email address without whitespace")
-        email_link = (
+        email_links.append(
             f'<a class="text-link" href="mailto:{esc(quote(email, safe="@.+-_"))}">{icon("mail")}{esc(email).replace("@", "@<wbr>")}</a>'
         )
+    email_link = "".join(email_links)
 
     structured_data = {
         "@context": "https://schema.org", "@type": "Person", "name": name_en,
@@ -448,7 +454,7 @@ def build():
         "SCHOLAR_LINK": external_link(profile["scholar"], "Google Scholar") if profile.get("scholar") else "",
         "PORTRAIT": (
             '<figure class="resume-portrait">'
-            + image_tag(profile["portrait"], profile["name"], 164, 164, "portrait")
+            + image_tag(profile["portrait"], profile["name"], 164, 205, "portrait")
             + '</figure>'
         ) if profile.get("portrait") else "",
         "STRUCTURED_DATA": json.dumps(structured_data, ensure_ascii=False).replace("<", "\\u003c"),

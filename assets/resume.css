@@ -73,7 +73,7 @@ button:focus-visible, a:focus-visible, summary:focus-visible { outline: 2px soli
 .resume-layout { display: grid; grid-template-columns: 232px minmax(0, 1fr); gap: 48px; align-items: start; padding-top: 52px; }
 .resume-sidebar { position: sticky; top: 104px; border-right: 1px solid var(--line); padding: 0 31px 30px 0; }
 .resume-portrait { width: 164px; margin: 0 0 25px; }
-.portrait { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 6px; border: 1px solid var(--line); }
+.portrait { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 8px; border: 1px solid var(--line); }
 h1 { margin: 0; font: 32px/1.2 var(--serif); letter-spacing: -.045em; }
 .affiliation { display: inline-flex; align-items: center; gap: 5px; margin-top: 9px; color: var(--accent); font-size: 13px; }
 .affiliation .icon { opacity: .65; }
