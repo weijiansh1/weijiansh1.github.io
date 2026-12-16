@@ -35,7 +35,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 button:focus-visible, a:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; border-radius: 2px; }
 ::selection { color: var(--ink); background: var(--accent-soft); }
 [hidden] { display: none !important; }
-.container { width: min(1040px, calc(100% - 80px)); margin-inline: auto; }
+.container { width: min(1160px, calc(100% - 48px)); margin-inline: auto; }
 .icon-library { width: 0; height: 0; position: absolute; overflow: hidden; }
 .icon { width: 18px; height: 18px; flex-shrink: 0; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
 .icon.small { width: 14px; height: 14px; }
@@ -70,8 +70,8 @@ button:focus-visible, a:focus-visible, summary:focus-visible { outline: 2px soli
 .mobile-nav { padding-block: 8px 18px; }
 
 /* Personal information remains visible beside the reading column. */
-.resume-layout { display: grid; grid-template-columns: 232px minmax(0, 1fr); gap: 48px; align-items: start; padding-top: 52px; }
-.resume-sidebar { position: sticky; top: 104px; border-right: 1px solid var(--line); padding: 0 31px 30px 0; }
+.resume-layout { display: grid; grid-template-columns: 204px minmax(0, 1fr); gap: 36px; align-items: start; padding-top: 44px; }
+.resume-sidebar { position: sticky; top: 104px; border-right: 1px solid var(--line); padding: 0 22px 24px 0; }
 .resume-portrait { width: 164px; margin: 0 0 25px; }
 .portrait { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 8px; border: 1px solid var(--line); }
 h1 { margin: 0; font: 32px/1.2 var(--serif); letter-spacing: -.045em; }
@@ -94,7 +94,7 @@ h1 { margin: 0; font: 32px/1.2 var(--serif); letter-spacing: -.045em; }
 h2 { margin: 0; color: var(--heading); font: 700 22px/1.3 var(--serif); letter-spacing: -.02em; }
 .heading-rule { flex: 1; height: 0; min-width: 12px; background: none; }
 .section-link { font-size: 10px; flex-shrink: 0; }
-.profile-intro { margin: 0 0 11px; max-width: 690px; font-size: 17px; line-height: 1.75; letter-spacing: -.015em; text-wrap: pretty; }
+.profile-intro { margin: 0 0 11px; max-width: 760px; font-size: 17px; line-height: 1.75; letter-spacing: -.015em; text-wrap: pretty; }
 .profile-bio { margin: 0; color: var(--body); }
 .research-list { display: grid; gap: 17px; }
 .research-item { display: grid; grid-template-columns: 21px minmax(0, 1fr); column-gap: 11px; row-gap: 2px; }
@@ -105,7 +105,7 @@ h2 { margin: 0; color: var(--heading); font: 700 22px/1.3 var(--serif); letter-s
 .research-keywords { display: none; }
 .projects-list { display: grid; gap: 27px; }
 .project + .project { padding-top: 25px; border-top: 1px solid var(--line); }
-.project-main { display: grid; grid-template-columns: minmax(0, 1fr) 146px; gap: 25px; align-items: start; }
+.project-main { display: grid; grid-template-columns: minmax(0, 1fr) 168px; gap: 24px; align-items: start; }
 .project-content { grid-column: 1; grid-row: 1; }
 .project-visual { display: grid; place-items: center; grid-column: 2; grid-row: 1; margin-top: 3px; min-height: 109px; border: 1px solid var(--line); border-radius: 5px; overflow: hidden; background: var(--soft); }
 .project-visual img { display: block; width: 100%; height: auto; object-fit: contain; }
@@ -130,12 +130,6 @@ h2 { margin: 0; color: var(--heading); font: 700 22px/1.3 var(--serif); letter-s
 .project-details li { display: flex; gap: 10px; color: var(--body); font-size: 12px; line-height: 1.8; }
 .question-number { flex: 0 0 18px; color: var(--accent); font-size: 10px; padding-top: 2px; font-variant-numeric: tabular-nums; }
 .project-links { display: flex; flex-wrap: wrap; gap: 8px 15px; margin-top: 10px; }
-.project-gallery { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 14px; }
-.project-gallery-item { margin: 0; width: min(260px, 100%); }
-.project-gallery-item a { display: block; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; background: var(--soft); cursor: zoom-in; }
-.project-gallery-item img { display: block; width: 100%; height: auto; object-fit: cover; transition: transform 180ms ease; }
-.project-gallery-item a:hover img { transform: scale(1.02); }
-.project-gallery-item figcaption { margin-top: 5px; color: var(--muted); font-size: 11px; line-height: 1.5; }
 .publication { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 16px; padding-block: 17px; border-bottom: 1px solid var(--line); }
 .publication:first-child { padding-top: 0; }
 .publication:last-child { border-bottom: 0; padding-bottom: 0; }
@@ -195,10 +189,10 @@ h2 { margin: 0; color: var(--heading); font: 700 22px/1.3 var(--serif); letter-s
 [lang="zh-CN"] h2 { font-family: var(--sans); font-weight: 700; font-size: 20px; letter-spacing: .02em; }
 
 @media (max-width: 980px) {
-  .container { width: calc(100% - 64px); }
-  .resume-layout { grid-template-columns: 190px minmax(0, 1fr); gap: 32px; }
-  .resume-sidebar { padding-right: 24px; }
-  .resume-portrait { width: 144px; }
+  .container { width: calc(100% - 40px); }
+  .resume-layout { grid-template-columns: 176px minmax(0, 1fr); gap: 26px; }
+  .resume-sidebar { padding-right: 18px; }
+  .resume-portrait { width: 138px; }
   h1 { font-size: 28px; }
   .project-main { grid-template-columns: minmax(0, 1fr) 116px; gap: 19px; }
   .project-visual { min-height: 86px; }
@@ -310,9 +304,6 @@ h2 { margin: 0; color: var(--heading); font: 700 22px/1.3 var(--serif); letter-s
   .project-details ol { gap: 4px; }
   .project-details li { gap: 5px; font-size: 9px; }
   .question-number { font-size: 8px; flex-basis: 15px; padding-top: 1px; }
-  .project-gallery { margin-top: 8px; }
-  .project-gallery-item { width: 140px; }
-  .project-gallery-item figcaption { font-size: 8px; }
   .project, .publication, .campus-item, .research-item, .contact-section { break-inside: avoid; }
   .campus-item { grid-template-columns: 78px minmax(0, 1fr); gap: 12px; padding-block: 10px; }
   .campus-date, .campus-item p { font-size: 10px; line-height: 1.6; }
