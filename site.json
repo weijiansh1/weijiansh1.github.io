@@ -84,6 +84,15 @@
       "title": {"en": "Fixed-wing UAV reconnaissance and strike", "zh": "固定翼无人机侦察与打击"},
       "award": {"en": "National Third Prize (team) · October 2026", "zh": "全国三等奖（团队）· 2026 年 10 月"},
       "description": {"en": "Fudan University's 2026 CUADC project in fixed-wing UAV reconnaissance and strike, involving software for visual perception, flight-controller communication, and simulation.", "zh": "复旦大学 2026 年中国大学生飞行器设计创新大赛“固定翼无人机侦察与打击”项目，涉及视觉感知、飞控通信与仿真等算法及软件工作。"},
+      "gallery": [
+        {
+          "image": "assets/cuadc-2026-team.jpg",
+          "width": 1024,
+          "height": 767,
+          "alt": {"en": "CUADC team members with the fixed-wing UAV prototype in the lab", "zh": "CUADC 团队成员与固定翼无人机原型机在实验室的合照"},
+          "caption": {"en": "Lab team & prototype", "zh": "实验室团队与原型机合照"}
+        }
+      ],
       "links": [
         {"label": {"en": "Award certificate (PDF)", "zh": "获奖证书（PDF）"}, "url": "assets/cuadc-2026-certificate.pdf"},
         {"label": {"en": "Code", "zh": "代码"}, "url": "https://github.com/weijiansh1/Fixd-wing-RSI"},
@@ -109,8 +118,11 @@
     },
     {
       "name": "AI Hackathon",
-      "image": "assets/wanderlace-overview.svg",
-      "image_alt": {"en": "Conceptual travel memory diagram for WanderLace", "zh": "缘旅（WanderLace）旅行记忆路径的概念示意图"},
+      "image": "assets/wanderlace-2026.jpg",
+      "image_width": 1024,
+      "image_height": 768,
+      "image_link": "assets/wanderlace-2026.jpg",
+      "image_alt": {"en": "The WanderLace team at the 2026 AI Hackathon Tour national finals booth in Nanjing", "zh": "2026 环球黑客松全国总决赛现场的缘旅团队与展位"},
       "status": {"en": "2026 · AI Hackathon Tour", "zh": "2026 · 环球黑客松"},
       "title": {"en": "WanderLace — Travel Memory OS", "zh": "缘旅（WanderLace）"},
       "award": {"en": "Fudan Regional 6th Place & Best Popularity Award · National Finalist (Nanjing, team) · March 2026", "zh": "复旦赛区第六名 & 最佳人气奖 · 晋级南京全国总决赛（团队）· 2026 年 3 月"},
@@ -126,7 +138,7 @@
       "date": {"en": "Fall 2026", "zh": "2026–2027 秋"},
       "tag": {"en": "Teaching · TA", "zh": "课程助教 · TA"},
       "title": {"en": "Teaching Assistant, Introduction to Computer Systems (ICS)", "zh": "《计算机系统基础（ICS）》课程助教（TA）"},
-      "description": {"en": "Served as a TA for Introduction to Computer Systems (ICS) at Fudan University in the Fall 2026–2027 semester, working on Bomb Lab.", "zh": "于 2026–2027 学年秋季学期担任复旦大学《计算机系统基础（ICS）》课程助教（TA），负责 Bomb Lab 相关工作。"},
+      "description": {"en": "Served as a TA for Introduction to Computer Systems (ICS) at Fudan University in the Fall 2026–2027 semester, covering Bomb Lab as well as lab evaluation and defense mentoring for single-cycle Y86-64 processor implementations.", "zh": "于 2026–2027 学年秋季学期担任复旦大学《计算机系统基础（ICS）》课程 TA，负责 Bomb Lab 相关助教工作，并参与单周期 Y86-64 处理器实验评估与答辩指导。"},
       "links": [
         {"label": {"en": "Course homepage", "zh": "课程主页"}, "url": "https://ics-26fall-fdu.github.io/"}
       ]

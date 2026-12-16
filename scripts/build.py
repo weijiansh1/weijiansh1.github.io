@@ -91,6 +91,23 @@ def render_project(item, note_paths=None):
     award = (
         '<p class="project-award">' + icon("award", True) + localized(item["award"]) + '</p>'
     ) if item.get("award") else ""
+    gallery_items = []
+    for photo in item.get("gallery", []):
+        img = image_tag(
+            photo["image"],
+            photo.get("alt", item["name"]),
+            photo.get("width", 1024),
+            photo.get("height", 768),
+            lazy=True,
+        )
+        link_href = safe_url(photo.get("link", photo["image"]), local=True)
+        caption = localized(photo["caption"], "figcaption") if photo.get("caption") else ""
+        gallery_items.append(
+            f'<figure class="project-gallery-item">'
+            f'<a href="{link_href}" target="_blank" rel="noopener noreferrer">{img}</a>'
+            f'{caption}</figure>'
+        )
+    gallery = f'<div class="project-gallery">{"".join(gallery_items)}</div>' if gallery_items else ""
     return (
         '<article class="project"><div class="project-main">'
         f'<div class="project-visual">{thumbnail}</div><div class="project-content">'
@@ -98,7 +115,7 @@ def render_project(item, note_paths=None):
         + localized(item["status"], "span", ' class="project-status"')
         + f'</div>{localized(item["title"], "h3")}{award}{localized(item["description"], "p")}'
         + (f'<div class="project-links">{links}</div>' if links else "")
-        + f'</div></div>{details}</article>'
+        + f'</div></div>{gallery}{details}</article>'
     )
 
 
