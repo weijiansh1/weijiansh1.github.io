@@ -454,7 +454,7 @@ def build():
         "SCHOLAR_LINK": external_link(profile["scholar"], "Google Scholar") if profile.get("scholar") else "",
         "PORTRAIT": (
             '<figure class="resume-portrait">'
-            + image_tag(profile["portrait"], profile["name"], 164, 205, "portrait")
+            + image_tag(profile["portrait"], profile["name"], 152, 190, "portrait")
             + '</figure>'
         ) if profile.get("portrait") else "",
         "STRUCTURED_DATA": json.dumps(structured_data, ensure_ascii=False).replace("<", "\\u003c"),
