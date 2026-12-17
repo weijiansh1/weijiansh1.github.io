@@ -78,6 +78,7 @@ h1 { margin: 0; font: 29px/1.2 var(--serif); letter-spacing: -.045em; }
 .affiliation { display: inline-flex; align-items: center; gap: 5px; margin-top: 9px; color: var(--accent); font-size: 13px; }
 .affiliation .icon { opacity: .65; }
 .affiliation:hover { text-decoration: underline; text-underline-offset: 4px; }
+.sidebar-college { margin: 5px 0 0; color: var(--muted); font-size: 11px; line-height: 1.55; }
 .profile-links { display: flex; flex-direction: column; align-items: flex-start; gap: 7px; margin-top: 22px; }
 .text-link { display: inline-flex; align-items: center; gap: 7px; color: var(--accent); font-size: 12px; overflow-wrap: anywhere; }
 .text-link:hover { text-decoration: underline; text-underline-offset: 4px; }
@@ -220,6 +221,7 @@ h2 { margin: 0; color: var(--heading); font: 700 22px/1.3 var(--serif); letter-s
   .sidebar-identity { align-self: center; }
   h1 { font-size: 30px; }
   .affiliation { margin-top: 5px; font-size: 12px; }
+  .sidebar-college { margin-top: 3px; font-size: 11px; }
   .profile-links { flex-direction: row; flex-wrap: wrap; gap: 7px 14px; margin-top: 10px; }
   .print-button { margin-top: 5px; min-height: 32px; }
   .document-label { font-size: 9px; margin-bottom: 10px; }
@@ -276,6 +278,7 @@ h2 { margin: 0; color: var(--heading); font: 700 22px/1.3 var(--serif); letter-s
   .resume-portrait { width: 105px; margin-bottom: 18px; }
   h1 { font-size: 20px; white-space: nowrap; }
   .affiliation, .text-link { font-size: 9px; }
+  .sidebar-college { margin-top: 3px; font-size: 8px; line-height: 1.45; }
   .profile-links { flex-direction: column; gap: 5px; margin-top: 13px; }
   .document-label { font-size: 8px; margin-bottom: 10px; }
   h2, [lang="zh-CN"] h2 { font-size: 15px; }

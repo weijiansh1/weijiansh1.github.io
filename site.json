@@ -3,6 +3,7 @@
   "url": "https://weijiansh1.github.io/",
   "affiliation": {"en": "Fudan University", "zh": "复旦大学"},
   "affiliation_url": "https://www.fudan.edu.cn/",
+  "college": {"en": "College of Intelligent Robotics and Advanced Manufacturing", "zh": "智能机器人与先进制造创新学院"},
   "github": "https://github.com/weijiansh1",
   "email": "lucsky.ver@gmail.com",
   "scholar": "",
@@ -17,8 +18,8 @@
     "zh": "我关注智能系统如何学习，并在真实的物理世界中行动。"
   },
   "bio": {
-    "en": "My interests span embodied intelligence, AI agents, robot learning, and mixture-of-experts models. I explore how internal model dynamics relate to robot behavior, with a focus on reliability and learning efficiency.",
-    "zh": "我的研究兴趣包括具身智能、智能体（Agent）、机器人学习与混合专家模型。我关注模型内部动态与机器人行为之间的联系，并探索如何提升执行可靠性与学习效率。"
+    "en": "I am an undergraduate student (2025 cohort) at the College of Intelligent Robotics and Advanced Manufacturing, Fudan University, pursuing a dual degree in Aircraft Design and Engineering and Information and Computing Science (AI track). My interests span embodied intelligence, AI agents, robot learning, and mixture-of-experts models. I explore how internal model dynamics relate to robot behavior, with a focus on reliability and learning efficiency.",
+    "zh": "我是复旦大学智能机器人与先进制造创新学院 2025 级本科生，就读于飞行器设计与工程–信息与计算科学（人工智能方向）双学位专业。我的研究兴趣包括具身智能、智能体（Agent）、机器人学习与混合专家模型，关注模型内部动态与机器人行为之间的联系，并探索如何提升执行可靠性与学习效率。"
   },
   "research": [
     {

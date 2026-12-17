@@ -441,6 +441,7 @@ def build():
         "DESCRIPTION_ZH": esc(profile["description"]["zh"]),
         "AFFILIATION": localized(profile["affiliation"]),
         "AFFILIATION_URL": safe_url(profile["affiliation_url"]),
+        "COLLEGE": localized(profile["college"], "p", ' class="sidebar-college"') if profile.get("college") else "",
         "GITHUB": safe_url(profile["github"]),
         "INTRO": localized(profile["intro"]), "BIO": localized(profile["bio"]),
         "RESEARCH": "\n".join(research), "PROJECTS": "\n".join(projects),
