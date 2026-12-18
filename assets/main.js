@@ -180,6 +180,7 @@
     let kind = 'external';
     if (rawHref.startsWith('mailto:')) kind = 'email';
     else if (rawHref.startsWith('notes/')) kind = 'note';
+    else if (/^(?:\.\.\/)?(?:life|index)\.html$/.test(rawHref)) kind = 'page';
     else if (/^(\.\.\/)?assets\//.test(rawHref)) kind = rawHref.endsWith('.pdf') ? 'pdf' : 'image';
     trackEvent('outbound-click', { kind, section, item, label, href: rawHref });
   });

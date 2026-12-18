@@ -155,5 +155,40 @@
   "contact": {
     "en": "Interested in embodied intelligence, AI agents, robot learning, or the inner workings of models? Let’s connect.",
     "zh": "如果你也关注具身智能、智能体（Agent）、机器人学习，或模型内部的工作机制，欢迎交流。"
+  },
+  "life": {
+    "kicker": {"en": "Beyond the lab", "zh": "实验室之外"},
+    "title": {"en": "Life & moments", "zh": "生活与瞬间"},
+    "intro": {
+      "en": "A quieter corner outside research and engineering — snapshots from travel, campus life, and team adventures, plus occasional notes.",
+      "zh": "科研与工程之外的一小块自留地——记录旅途见闻、校园日常、团队瞬间与偶尔冒出来的杂谈随笔。"
+    },
+    "moments": [
+      {
+        "image": "assets/cuadc-2026-team.jpg",
+        "width": 1024,
+        "height": 767,
+        "date": {"en": "2026 · Lab", "zh": "2026 · 实验室"},
+        "alt": {"en": "CUADC teammates with the fixed-wing UAV prototype in the lab", "zh": "实验室里与固定翼无人机原型机的团队合照"},
+        "caption": {"en": "With teammates and our fixed-wing UAV prototype in the lab.", "zh": "和队友们在实验室，抱着固定翼无人机原型机留念。"}
+      },
+      {
+        "image": "assets/wanderlace-2026.jpg",
+        "width": 1024,
+        "height": 768,
+        "date": {"en": "March 2026 · Nanjing", "zh": "2026 年 3 月 · 南京"},
+        "alt": {"en": "The WanderLace team at the 2026 AI Hackathon Tour national finals booth", "zh": "南京环球黑客松总决赛现场的缘旅团队展位合照"},
+        "caption": {"en": "At the AI Hackathon Tour finals booth with the WanderLace team.", "zh": "南京环球黑客松总决赛现场，缘旅团队展位前。"}
+      },
+      {
+        "image": "assets/cuadc-2026.jpg",
+        "width": 1920,
+        "height": 1280,
+        "date": {"en": "October 2026 · Zigong", "zh": "2026 年 10 月 · 自贡"},
+        "alt": {"en": "The fixed-wing UAV on the field at CUADC 2026", "zh": "2026 年 CUADC 比赛现场的固定翼无人机"},
+        "caption": {"en": "On the field with our fixed-wing UAV at CUADC 2026.", "zh": "四川自贡赛场上的固定翼无人机。"}
+      }
+    ],
+    "notes": []
   }
 }

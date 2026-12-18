@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#ffffff">
+  <title data-en="$LIFE_PAGE_TITLE_EN" data-zh="$LIFE_PAGE_TITLE_ZH">$LIFE_PAGE_TITLE_EN</title>
+  <meta name="description" content="$LIFE_DESCRIPTION_EN" data-en="$LIFE_DESCRIPTION_EN" data-zh="$LIFE_DESCRIPTION_ZH">
+  <link rel="canonical" href="$SITE_URL">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="$LIFE_PAGE_TITLE_EN" data-en="$LIFE_PAGE_TITLE_EN" data-zh="$LIFE_PAGE_TITLE_ZH">
+  <meta property="og:description" content="$LIFE_DESCRIPTION_EN" data-en="$LIFE_DESCRIPTION_EN" data-zh="$LIFE_DESCRIPTION_ZH">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <script src="assets/preferences.js"></script>
+  <link rel="stylesheet" href="assets/resume.css">
+  <script src="assets/main.js" defer></script>
+  <script defer src="https://events.vercount.one/js"></script>
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="ad1d83d5-f882-447f-9594-b8118c3dd3f8"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-en="Skip to content" data-zh="跳转到正文">Skip to content</a>
+  <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="icon-external" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></symbol>
+    <symbol id="icon-moon" viewBox="0 0 24 24"><path d="M20.3 15.3A9 9 0 0 1 8.7 3.7 9 9 0 1 0 20.3 15.3Z"/></symbol>
+    <symbol id="icon-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
+    <symbol id="icon-up" viewBox="0 0 24 24"><path d="M12 19V5m-5 5 5-5 5 5"/></symbol>
+    <symbol id="icon-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5m5-5-5 5 5 5"/></symbol>
+    <symbol id="icon-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5"/></symbol>
+  </svg>
+  <header class="site-header">
+    <div class="header-inner container">
+      <a class="home-link" href="index.html"><span class="brand-dot" aria-hidden="true"></span>$NAME</a>
+      <div class="header-actions note-header-actions">
+        <a class="text-link note-back-link" href="index.html"><svg class="icon small" aria-hidden="true"><use href="#icon-arrow-left"/></svg><span data-en="Academic homepage" data-zh="返回学术主页">Academic homepage</span></a>
+        <button class="language-button js-control" type="button" aria-label="Switch to Chinese" data-language-toggle><span lang="en">EN</span><span class="language-divider">/</span><span lang="zh-CN">中</span></button>
+        <button class="icon-button theme-button js-control" type="button" aria-label="Switch to dark theme" data-theme-toggle><svg class="icon moon" aria-hidden="true"><use href="#icon-moon"/></svg><svg class="icon sun" aria-hidden="true"><use href="#icon-sun"/></svg></button>
+      </div>
+    </div>
+  </header>
+  <main id="main" class="life-shell container">
+    <header class="life-hero">
+      <p class="life-kicker">$LIFE_KICKER</p>
+      <h1>$LIFE_TITLE</h1>
+      <p class="life-intro">$LIFE_INTRO</p>
+    </header>
+    <section class="section" id="moments" aria-labelledby="moments-title">
+      <div class="section-heading"><h2 id="moments-title" data-en="Moments" data-zh="瞬间">Moments</h2><span class="heading-rule" aria-hidden="true"></span></div>
+      <div class="life-gallery">$LIFE_MOMENTS</div>
+    </section>
+    <section class="section" id="essays" aria-labelledby="essays-title">
+      <div class="section-heading"><h2 id="essays-title" data-en="Notes & essays" data-zh="杂谈与随笔">Notes & essays</h2><span class="heading-rule" aria-hidden="true"></span></div>
+      $LIFE_NOTES
+    </section>
+    <footer class="site-footer">
+      <p>© $YEAR $NAME<span class="footer-dot">·</span>$AFFILIATION<span class="site-stats" id="vercount_container_page_pv" style="display:none"><span class="footer-dot">·</span><span data-en="Views" data-zh="阅读">Views</span> <span id="vercount_value_page_pv"></span></span></p>
+      <div class="note-footer-links">
+        <a class="back-top" href="index.html"><svg class="icon small" aria-hidden="true"><use href="#icon-arrow-left"/></svg><span data-en="Homepage" data-zh="返回主页">Homepage</span></a>
+        <a class="back-top" href="#main"><span data-en="Back to top" data-zh="回到顶部">Back to top</span><svg class="icon small" aria-hidden="true"><use href="#icon-up"/></svg></a>
+      </div>
+    </footer>
+  </main>
+</body>
+</html>

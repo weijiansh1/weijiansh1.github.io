@@ -37,7 +37,8 @@ python3 -m http.server 8000 --bind 127.0.0.1 --directory dist
 | `research` | 研究方向、图标与说明；`keywords` 保留在数据中，简历式布局不显示 |
 | `projects` | 科研探索项目（如 NAR、RUA），含简介、可选缩略图、研究问题和链接 |
 | `competitions` | 竞赛与工程实践项目（如 CUADC、4C、缘旅 WanderLace），结构与 `projects` 相同，空数组时自动隐藏整个栏目及导航 |
-| `campus` | 校园经历与杂谈（如助教经历、随笔），空数组时自动隐藏整个栏目及导航 |
+| `campus` | 校园经历与荣誉（如助教经历、奖学金），空数组时自动隐藏整个栏目及导航 |
+| `life` | 独立「生活 / Life」页面的导语、瞬间照片墙（`moments`）与杂谈随笔（`notes`） |
 | `publications` | 论文列表，空数组时自动隐藏整个栏目及导航 |
 | `email` | 填写真实邮箱（支持单个字符串或邮箱数组）后显示邮件链接 |
 | `scholar` | Google Scholar 的完整 HTTPS 地址 |
@@ -92,7 +93,7 @@ bash scripts/push-to-github.sh
 ## 文件说明
 
 - `site.json`：个人内容的唯一数据源。
-- `templates/index.html`、`templates/note.html`：主页与独立笔记/博客文章页模板，保留构建占位符。
+- `templates/index.html`、`templates/life.html`、`templates/note.html`：学术主页、独立生活页与笔记/博客文章页模板，保留构建占位符。
 - `notes/`：可选 Markdown 文稿目录；`scripts/build.py` 会将其中 `.md` 编译为独立 HTML 文章页（供 `NAR`、`RUA` 或杂谈从首页点入阅读）。
 - `assets/resume.css`：正式主页的桌面、手机、深色与打印样式。
 - `templates/resume.html`、`assets/redirect.js`：原预览地址及旧项目站点地址的跳转页面。

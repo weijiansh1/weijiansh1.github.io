@@ -375,15 +375,15 @@ def build():
     campus_section = (
         '<section class="section" id="campus" aria-labelledby="campus-title">'
         '<div class="section-heading">'
-        + localized({"en": "Campus & notes", "zh": "校园经历与杂谈"}, "h2", ' id="campus-title"')
+        + localized({"en": "Campus & honors", "zh": "校园经历与荣誉"}, "h2", ' id="campus-title"')
         + '<span class="heading-rule" aria-hidden="true"></span></div><div class="campus-list">'
         + "".join(campus_items) + '</div></section>'
     ) if campus_items else ""
     campus_nav = (
-        '<a class="nav-link" href="#campus" data-en="Campus" data-zh="校园杂谈">Campus</a>'
+        '<a class="nav-link" href="#campus" data-en="Campus" data-zh="校园经历">Campus</a>'
     ) if campus_items else ""
     campus_mobile_nav = (
-        '<a href="#campus" data-en="Campus" data-zh="校园杂谈">Campus</a>'
+        '<a href="#campus" data-en="Campus" data-zh="校园经历">Campus</a>'
     ) if campus_items else ""
 
     publications = []
@@ -468,6 +468,54 @@ def build():
         html = "\n".join(line.rstrip() for line in html.splitlines()) + "\n"
         (ROOT / page).write_text(html, encoding="utf-8")
         shutil.copy2(ROOT / page, output / page)
+
+    life_moments_count = 0
+    if profile.get("life"):
+        life = profile["life"]
+        moments = []
+        for item in life.get("moments", []):
+            img = image_tag(
+                item["image"],
+                item.get("alt", item["caption"]),
+                item.get("width", 1024),
+                item.get("height", 768),
+                css_class="life-photo",
+                lazy=True,
+            )
+            photo_href = safe_url(item.get("link", item["image"]), local=True)
+            date_html = localized(item["date"], "span", ' class="life-card-date"') if item.get("date") else ""
+            cap_html = localized(item["caption"], "span", ' class="life-card-caption"') if item.get("caption") else ""
+            moments.append(
+                f'<figure class="life-card">'
+                f'<a class="life-photo-link" href="{photo_href}" target="_blank" rel="noopener noreferrer">{img}</a>'
+                f'<figcaption>{date_html}{cap_html}</figcaption></figure>'
+            )
+        life_moments_count = len(moments)
+        life_notes = [render_campus_item(item, note_paths=note_paths) for item in life.get("notes", [])]
+        life_notes_html = (
+            '<div class="campus-list">' + "".join(life_notes) + '</div>'
+            if life_notes else
+            '<p class="life-empty" data-en="Essays and casual reflections on travel, campus life, and ideas outside research are on the way." data-zh="关于旅途、校园日常与随想的长文杂谈正在酝酿中，写好后会陆续放在这里。">Essays and casual reflections on travel, campus life, and ideas outside research are on the way.</p>'
+        )
+        life_title_en = life["title"]["en"]
+        life_title_zh = life["title"]["zh"]
+        life_values = base_values | {
+            "SITE_URL": safe_url(profile["url"].rstrip("/") + "/life.html"),
+            "LIFE_PAGE_TITLE_EN": esc(f'{life_title_en} · {name_en}'),
+            "LIFE_PAGE_TITLE_ZH": esc(f'{life_title_zh} · {name_zh}'),
+            "LIFE_DESCRIPTION_EN": esc(life["intro"]["en"]),
+            "LIFE_DESCRIPTION_ZH": esc(life["intro"]["zh"]),
+            "LIFE_KICKER": localized(life["kicker"]),
+            "LIFE_TITLE": localized(life["title"]),
+            "LIFE_INTRO": localized(life["intro"]),
+            "LIFE_MOMENTS": "\n".join(moments),
+            "LIFE_NOTES": life_notes_html,
+        }
+        life_html = Template((ROOT / "templates" / "life.html").read_text(encoding="utf-8")).substitute(life_values)
+        life_html = "\n".join(line.rstrip() for line in life_html.splitlines()) + "\n"
+        (ROOT / "life.html").write_text(life_html, encoding="utf-8")
+        shutil.copy2(ROOT / "life.html", output / "life.html")
+
     shutil.copy2(ROOT / ".nojekyll", output / ".nojekyll")
     if (output / "assets").exists():
         shutil.rmtree(output / "assets")
@@ -485,10 +533,10 @@ def build():
         (legacy / page).write_text(redirect, encoding="utf-8")
     shutil.copytree(output / "assets", legacy / "assets")
     print(
-        f'Built homepage, redirects and dist/ — {len(research)} research areas, '
+        f'Built homepage, life.html, redirects and dist/ — {len(research)} research areas, '
         f'{len(projects)} research project(s), {len(competitions)} competition(s), '
-        f'{len(campus_items)} campus item(s), {len(publications)} publication(s), '
-        f'{len(note_paths)} note(s).'
+        f'{len(campus_items)} campus item(s), {life_moments_count} life moment(s), '
+        f'{len(publications)} publication(s), {len(note_paths)} note(s).'
     )
 
 

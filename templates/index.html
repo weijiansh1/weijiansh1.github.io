@@ -35,6 +35,7 @@
     <symbol id="icon-plus" viewBox="0 0 24 24"><path d="M5 12h14m-7-7v14"/></symbol>
     <symbol id="icon-up" viewBox="0 0 24 24"><path d="M12 19V5m-5 5 5-5 5 5"/></symbol>
     <symbol id="icon-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5"/></symbol>
+    <symbol id="icon-life" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2.1 5-4.9 2 2.1-5z"/></symbol>
     <symbol id="icon-print" viewBox="0 0 24 24"><path d="M7 8V3h10v5M7 17H4V9h16v8h-3M7 14h10v7H7zM16 11h1"/></symbol>
     <symbol id="icon-award" viewBox="0 0 24 24"><circle cx="12" cy="8" r="5"/><path d="m8 12-1 9 5-3 5 3-1-9"/></symbol>
   </svg>
@@ -49,6 +50,8 @@
         $CAMPUS_NAV
         $PUBLICATIONS_NAV
         <a class="nav-link" href="#contact" data-en="Contact" data-zh="联系">Contact</a>
+        <span class="nav-divider" aria-hidden="true"></span>
+        <a class="nav-link nav-life" href="life.html" data-en="Life" data-zh="生活">Life</a>
       </nav>
       <div class="header-actions">
         <button class="language-button js-control" type="button" aria-label="Switch to Chinese" data-language-toggle><span lang="en">EN</span><span class="language-divider">/</span><span lang="zh-CN">中</span></button>
@@ -64,6 +67,7 @@
       $CAMPUS_MOBILE_NAV
       $PUBLICATIONS_NAV
       <a href="#contact" data-en="Contact" data-zh="联系">Contact</a>
+      <a class="mobile-nav-life" href="life.html" data-en="Life →" data-zh="生活 →">Life →</a>
     </nav>
   </header>
   <div class="resume-layout container">
@@ -78,6 +82,7 @@
           $EMAIL_LINK
           $SCHOLAR_LINK
           $CV_LINK
+          <a class="text-link sidebar-life-link" href="life.html"><svg class="icon" aria-hidden="true"><use href="#icon-life"/></svg><span data-en="Beyond the lab · Life" data-zh="实验室之外 · 生活">Beyond the lab · Life</span><svg class="icon small" aria-hidden="true"><use href="#icon-arrow-right"/></svg></a>
         </div>
         <button class="print-button js-control" type="button" data-print><svg class="icon small" aria-hidden="true"><use href="#icon-print"/></svg><span data-en="Print / Save PDF" data-zh="打印 / 保存 PDF">Print / Save PDF</span></button>
       </div>
