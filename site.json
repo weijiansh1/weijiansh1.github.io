@@ -135,6 +135,20 @@
       "links": [
         {"label": {"en": "Course homepage", "zh": "课程主页"}, "url": "https://ics-26fall-fdu.github.io/"}
       ]
+    },
+    {
+      "date": {"en": "2025–2026", "zh": "2025–2026 学年"},
+      "tag": {"en": "Scholarship", "zh": "奖学金"},
+      "title": {"en": "Fudan University Outstanding Student Scholarship (Third Prize)", "zh": "复旦大学优秀学生奖学金三等奖"},
+      "description": {"en": "Awarded the Third Prize of the Fudan University Outstanding Student Scholarship for the 2025–2026 academic year.", "zh": "获 2025–2026 学年复旦大学优秀学生奖学金三等奖。"},
+      "links": []
+    },
+    {
+      "date": {"en": "2024–2025", "zh": "2024–2025 学年"},
+      "tag": {"en": "Scholarship", "zh": "奖学金"},
+      "title": {"en": "Fudan University Outstanding Student Scholarship (First Prize · Tung Scholarship)", "zh": "复旦大学优秀学生奖学金一等奖（董氏奖学金）"},
+      "description": {"en": "Awarded the First Prize of the Fudan University Outstanding Student Scholarship (Tung Scholarship) for the 2024–2025 academic year.", "zh": "获 2024–2025 学年复旦大学优秀学生奖学金一等奖（董氏奖学金）。"},
+      "links": []
     }
   ],
   "publications": [],
