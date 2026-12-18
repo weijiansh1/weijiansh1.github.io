@@ -97,7 +97,7 @@ bash scripts/push-to-github.sh
 - `assets/resume.css`：正式主页的桌面、手机、深色与打印样式。
 - `templates/resume.html`、`assets/redirect.js`：原预览地址及旧项目站点地址的跳转页面。
 - `assets/style.css`：早期展示式版本的样式，正式主页不加载。
-- `assets/preferences.js`、`assets/main.js`：主题、语言、导航交互。
+- `assets/preferences.js`、`assets/main.js`：主题、语言、导航交互；页脚访问量/浏览量统计由 Vercount（`events.vercount.one/js`）提供，离线、本地或打印时自动隐藏。
 - `scripts/build.py`：使用 Python 标准库生成静态 HTML。
 - `index.html`：生成后的可直接打开的页面。
 - `resume.html`：生成后的原预览地址跳转页。
