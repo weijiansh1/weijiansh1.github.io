@@ -13,6 +13,12 @@
     try { localStorage.setItem(key, value); } catch { /* Storage is optional. */ }
   };
 
+  const trackEvent = (name, data) => {
+    try {
+      if (window.umami && typeof window.umami.track === 'function') window.umami.track(name, data);
+    } catch { /* Analytics is optional. */ }
+  };
+
   function updateControls() {
     const chinese = language === 'zh';
     const dark = root.dataset.theme === 'dark';
@@ -62,6 +68,7 @@
     languageButton.addEventListener('click', () => {
       setLanguage(language === 'en' ? 'zh' : 'en');
       savePreference('weijian-language', language);
+      trackEvent('language-toggle', { language });
     });
   }
 
@@ -70,6 +77,7 @@
       root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
       savePreference('weijian-theme', root.dataset.theme);
       updateControls();
+      trackEvent('theme-toggle', { theme: root.dataset.theme });
     });
   }
 
@@ -84,7 +92,10 @@
       collapsedDetails.forEach(details => { details.open = false; });
       collapsedDetails = [];
     });
-    printButton.addEventListener('click', () => window.print());
+    printButton.addEventListener('click', () => {
+      trackEvent('print-cv', { language });
+      window.print();
+    });
   }
 
   window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', event => {
@@ -148,4 +159,28 @@
     window.addEventListener('resize', updateActiveSection);
     updateActiveSection();
   }
+
+  document.addEventListener('click', event => {
+    const anchor = event.target.closest('a[href]');
+    if (!anchor) return;
+    const rawHref = anchor.getAttribute('href') || '';
+    if (!rawHref || rawHref.startsWith('#')) return;
+    const sectionEl = anchor.closest('section[id], aside, header, footer');
+    const section = sectionEl ? (sectionEl.id || sectionEl.tagName.toLowerCase()) : 'page';
+    const card = anchor.closest('.project, .campus-item, .publication');
+    const itemEl = card ? card.querySelector('.project-name, h3') : null;
+    const item = itemEl ? (itemEl.dataset.en || itemEl.textContent).trim() : section;
+    const labelNode = anchor.querySelector('[data-en]');
+    const label = (
+      anchor.dataset.en
+      || (labelNode ? labelNode.dataset.en : '')
+      || (anchor.classList.contains('project-image-link') ? 'Preview image' : '')
+      || anchor.textContent
+    ).replace(/\s+/g, ' ').trim();
+    let kind = 'external';
+    if (rawHref.startsWith('mailto:')) kind = 'email';
+    else if (rawHref.startsWith('notes/')) kind = 'note';
+    else if (/^(\.\.\/)?assets\//.test(rawHref)) kind = rawHref.endsWith('.pdf') ? 'pdf' : 'image';
+    trackEvent('outbound-click', { kind, section, item, label, href: rawHref });
+  });
 })();
