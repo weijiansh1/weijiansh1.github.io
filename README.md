@@ -93,7 +93,7 @@ bash scripts/push-to-github.sh
 ## 文件说明
 
 - `site.json`：个人内容的唯一数据源。
-- `templates/index.html`、`templates/life.html`、`templates/note.html`：学术主页、独立生活页与笔记/博客文章页模板，保留构建占位符。
+- `templates/index.html`、`templates/life.html`、`templates/note.html`：个人主页、独立生活页与笔记/博客文章页模板，保留构建占位符。
 - `notes/`：可选 Markdown 文稿目录；`scripts/build.py` 会将其中 `.md` 编译为独立 HTML 文章页（供 `NAR`、`RUA` 或杂谈从首页点入阅读）。
 - `assets/resume.css`：正式主页的桌面、手机、深色与打印样式。
 - `templates/resume.html`、`assets/redirect.js`：原预览地址及旧项目站点地址的跳转页面。
